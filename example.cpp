@@ -18,8 +18,8 @@ int main()
 
     // 3. Calculate required size only (simulate snprintf behavior)
     // Pass nullptr and 0 to compute the needed size without writing
-    //length = sugarformat::format_to(nullptr, 0, "Name: {}, Age: {}, City: {}", "Alice", 30, "Beijing");
-    //printf("Required buffer size: %zu bytes\n", length); // Excludes null terminator
+    length = sugarformat::format_to(nullptr, 0, "Name: {}, Age: {}, City: {}", "Alice", 30, "Beijing");
+    printf("Required buffer size: %zu bytes\n", length); // Excludes null terminator
 
     // 4. Use format to return std::string (recommended for dynamic use)
     std::string result = sugarformat::format("Welcome, {}! Today is {}.", "Charlie", "Monday");
@@ -40,8 +40,8 @@ int main()
     // Output: Path: C:\Users\Bob.ext, Quote: "file.txt"
 
     // 7. Handle null buffer or zero size (safe computation)
-    //length = sugarformat::format_to(nullptr, 10, "This should not crash");
-    //printf("Nullptr buffer returns length: %d\n", length); // Returns full string length
+    length = sugarformat::format_to(nullptr, 10, "This should not crash");
+    printf("Nullptr buffer returns length: %d\n", length); // Returns full string length
 
     char aEmptyBuf[3] = {'{', '}', '\0'}; // Buffer can only hold '\0'
     length = sugarformat::format_to(aEmptyBuf, 3, "Too long for buffer");

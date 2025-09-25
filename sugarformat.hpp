@@ -43,7 +43,7 @@ namespace sugarformat
         {
             try
             {
-                return fmt::formatted_size(fmt, std::forward<Args>(args)...);
+                return fmt::formatted_size(fmt::runtime(fmt), std::forward<Args>(args)...);
             }
             catch (...)
             {
@@ -56,7 +56,7 @@ namespace sugarformat
             buffer[0] = '\0';
             try
             {
-                return fmt::formatted_size(fmt, std::forward<Args>(args)...);
+                return fmt::formatted_size(fmt::runtime(fmt), std::forward<Args>(args)...);
             }
             catch (...)
             {
@@ -66,9 +66,9 @@ namespace sugarformat
 
         try
         {
-            auto result = fmt::format_to_n(buffer, buffer_size - 1, fmt, std::forward<Args>(args)...);
+            auto result = fmt::format_to_n(buffer, buffer_size - 1, fmt::runtime(fmt), std::forward<Args>(args)...);
             buffer[result.size] = '\0';
-            return fmt::formatted_size(fmt, std::forward<Args>(args)...);
+            return fmt::formatted_size(fmt::runtime(fmt), std::forward<Args>(args)...);
         }
         catch (...)
         {
